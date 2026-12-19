@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://wgqambvg7wqd"]
+
+[ext_resource type="PackedScene" uid="uid://drsebke4bp25t" path="res://assets/models/characters/Elf_Male.glb" id="1_lejnh"]
+
+[node name="Elf_Male" unique_id=1807176424 instance=ExtResource("1_lejnh")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1568666418]

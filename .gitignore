@@ -1,0 +1,8 @@
+﻿.godot/
+.vs/
+bin/
+obj/
+.mono/
+.idea/
+.DS_Store
+Thumbs.db

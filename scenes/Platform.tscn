@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://3joduxpm15fb"]
+
+[ext_resource type="Script" uid="uid://bf454jmjhpxmc" path="res://addons/GodotWeatherSystem/scripts/Platform.cs" id="1_motb6"]
+[ext_resource type="Material" uid="uid://bhbaf0fnkvch7" path="res://materials/Concrete.tres" id="2_wwpbi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ifeun"]
+size = Vector3(12, 1.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_motb6"]
+size = Vector3(12, 1.5, 4)
+
+[node name="Platform" type="StaticBody3D" unique_id=56788345]
+script = ExtResource("1_motb6")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=790165069]
+material_overlay = ExtResource("2_wwpbi")
+mesh = SubResource("BoxMesh_ifeun")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1049662177]
+shape = SubResource("BoxShape3D_motb6")

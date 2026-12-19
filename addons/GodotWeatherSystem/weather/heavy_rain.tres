@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeatherResource" format=3 uid="uid://e1leud4f82rx"]
+
+[ext_resource type="Resource" uid="uid://c01vg1cmhhp0d" path="res://addons/GodotWeatherSystem/precipitation/heavy_rain.tres" id="1_jcby2"]
+[ext_resource type="Script" uid="uid://dviuou752ldck" path="res://addons/GodotWeatherSystem/scripts/WeatherResource.cs" id="2_qdrfx"]
+
+[resource]
+script = ExtResource("2_qdrfx")
+cloudSpeed = 0.001
+smallCloudCover = 0.85
+largeCloudCover = 1.0
+cloudInnerColour = Color(0.498039, 0.498039, 0.498039, 1)
+cloudOuterColour = Color(0.156863, 0.156863, 0.156863, 1)
+precipitation = ExtResource("1_jcby2")
+fogDensity = 0.025

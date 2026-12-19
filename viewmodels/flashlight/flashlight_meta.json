@@ -1,0 +1,83 @@
+{
+ "key": "flashlight",
+ "title": "Flashlight",
+ "hand": "L",
+ "hold": [
+  -0.1,
+  -0.118,
+  -0.288
+ ],
+ "anims": {
+  "Idle": {
+   "length": 4.0,
+   "loop": true,
+   "frames": 121
+  },
+  "Walk": {
+   "length": 1.0,
+   "loop": true,
+   "frames": 31
+  },
+  "Run": {
+   "length": 0.6333,
+   "loop": true,
+   "frames": 20
+  },
+  "Draw": {
+   "length": 0.5333,
+   "loop": false,
+   "frames": 17
+  },
+  "Holster": {
+   "length": 0.4333,
+   "loop": false,
+   "frames": 14
+  },
+  "Toggle": {
+   "length": 0.3667,
+   "loop": false,
+   "frames": 12
+  },
+  "Shake": {
+   "length": 1.1,
+   "loop": false,
+   "frames": 34
+  },
+  "Inspect": {
+   "length": 2.8,
+   "loop": false,
+   "frames": 85
+  }
+ },
+ "sockets": [
+  "Lens"
+ ],
+ "skins": [
+  "survivor"
+ ],
+ "meta": {
+  "hand": "L",
+  "kind": "flashlight",
+  "desc": "worn metal flashlight with a rubber tail click switch",
+  "lens": "Lens",
+  "light": {
+   "type": "spot",
+   "socket": "Lens",
+   "range": 14.0,
+   "angle": 26.0
+  },
+  "events": {
+   "Toggle": {
+    "click": 0.1171
+   },
+   "Shake": {
+    "fixed": 0.64
+   },
+   "Draw": {
+    "ready": 0.4308
+   }
+  }
+ },
+ "glb": "flashlight.glb",
+ "arms_textures": "res://viewmodels/arms/arms_<skin>.png"
+}

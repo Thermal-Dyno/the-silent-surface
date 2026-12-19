@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dmysteryplat01"]
+
+[ext_resource type="Script" path="res://scripts/MysteryPlatform.cs" id="1_myst"]
+[ext_resource type="Material" uid="uid://bhbaf0fnkvch7" path="res://materials/Concrete.tres" id="2_conc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_myst"]
+size = Vector3(8, 1.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myst"]
+size = Vector3(8, 1.2, 8)
+
+[node name="MysteryPlatform" type="StaticBody3D"]
+script = ExtResource("1_myst")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+material_override = ExtResource("2_conc")
+mesh = SubResource("BoxMesh_myst")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+shape = SubResource("BoxShape3D_myst")

@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://dt7yyrua5fj1"]
+
+[ext_resource type="VideoStream" uid="uid://d2d7xmplixmpo" path="res://assets/videos/BackgroundVideo.ogv" id="1_6bcno"]
+[ext_resource type="Script" uid="uid://buepks8scag2b" path="res://scripts/GameOver.cs" id="1_vuicl"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vuicl")
+
+[node name="BackgroundVideo" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_6bcno")
+expand = true
+loop = true
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="DefeatPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[node name="DefeatCenter" type="CenterContainer" parent="DefeatPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DefeatVBox" type="VBoxContainer" parent="DefeatPanel/DefeatCenter"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="DefeatTitle" type="Label" parent="DefeatPanel/DefeatCenter/DefeatVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 1)
+theme_override_font_sizes/font_size = 64
+text = "YOU WERE LOST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefeatSubtitle" type="Label" parent="DefeatPanel/DefeatCenter/DefeatVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 22
+text = "The Silent Surface has claimed another soul."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefeatSpacer" type="Control" parent="DefeatPanel/DefeatCenter/DefeatVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="RestartButton" type="Button" parent="DefeatPanel/DefeatCenter/DefeatVBox"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="DefeatPanel/DefeatCenter/DefeatVBox"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="VictoryPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[node name="VictoryCenter" type="CenterContainer" parent="VictoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VictoryVBox" type="VBoxContainer" parent="VictoryPanel/VictoryCenter"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="VictoryTitle" type="Label" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.627, 0.941, 1.0, 1)
+theme_override_font_sizes/font_size = 72
+text = "YOU ESCAPED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictorySubtitle" type="Label" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.78, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+text = "THE SILENT SURFACE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CongratLabel" type="Label" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 1)
+theme_override_font_sizes/font_size = 20
+text = "CONGRATULATIONS, SURVIVOR."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlavorLabel" type="Label" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 16
+text = "You crossed the endless waters, survived the unknown,
+and found the platform that leads beyond this world."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="FinalLabel" type="Label" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.627, 0.941, 1.0, 1)
+theme_override_font_sizes/font_size = 18
+text = "THE SURFACE IS SILENT ONCE AGAIN."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictorySpacer" type="Control" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+
+[node name="PlayAgainButton" type="Button" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="MainMenuButton2" type="Button" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="QuitButton" type="Button" parent="VictoryPanel/VictoryCenter/VictoryVBox"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+text = "QUIT"

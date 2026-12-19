@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cukiyd5vs21ls"]
+
+[ext_resource type="PackedScene" uid="uid://deef5wbn3ua0v" path="res://assets/models/monster/ZoonomalyMonster8.glb" id="1_xquod"]
+[ext_resource type="Script" uid="uid://buv5odjvf4ptr" path="res://scripts/MonsterAI.cs" id="1_ybq8a"]
+[ext_resource type="AudioStream" uid="uid://cy1xd5wrq5ikp" path="res://assets/audio/PlayerAudio/monsterRoar.mp3" id="3_gwoa1"]
+[ext_resource type="Script" uid="uid://cdfeuvdtofl1n" path="res://scripts/MonsterAudioController.cs" id="3_s4cki"]
+[ext_resource type="AudioStream" uid="uid://b7ytq2vxynx11" path="res://assets/audio/MonsterAudio/chase.ogg" id="4_s4cki"]
+[ext_resource type="AudioStream" uid="uid://5in34w2rr3xe" path="res://assets/audio/MonsterAudio/monsterFoot.ogg" id="5_i52ti"]
+[ext_resource type="AudioStream" uid="uid://ck7gy42au6doi" path="res://assets/audio/MonsterAudio/hit.ogg" id="6_ala14"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ifeun"]
+radius = 0.65
+height = 3.5
+
+[node name="Monster" type="CharacterBody3D" unique_id=1623230070]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+script = ExtResource("1_ybq8a")
+PlayerPath = NodePath("../../Player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1238465809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("CapsuleShape3D_ifeun")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1974354232 instance=ExtResource("1_xquod")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 1.5)
+
+[node name="MonsterAudio" type="Node3D" parent="." unique_id=1242867534]
+script = ExtResource("3_s4cki")
+
+[node name="IdleRoarAudio" type="AudioStreamPlayer3D" parent="MonsterAudio" unique_id=1010580935]
+stream = ExtResource("3_gwoa1")
+
+[node name="ChaseAudio" type="AudioStreamPlayer3D" parent="MonsterAudio" unique_id=1410201185]
+stream = ExtResource("4_s4cki")
+
+[node name="FootstepAudio" type="AudioStreamPlayer3D" parent="MonsterAudio" unique_id=585247209]
+stream = ExtResource("5_i52ti")
+
+[node name="HitAudio" type="AudioStreamPlayer3D" parent="MonsterAudio" unique_id=1268395879]
+stream = ExtResource("6_ala14")
+
+[editable path="Sketchfab_Scene"]
